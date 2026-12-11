@@ -1,0 +1,32 @@
+sleabhac
+Copyright 2026 plantwaterer / plantwaterability
+
+This product includes software and model weights licensed under the Apache License, Version 2.0.
+
+Third-Party Models and Components
+---------------------------------
+
+1. Qwen/Qwen3.8-27B (Base Model)
+   Source: https://huggingface.co/Qwen/Qwen3.8-27B
+   Revision: 37561816e66b5b9153b1b64c10968c18c1e6f4a0
+   License: Apache License 2.0
+   sleabhac is a 3-seed uniform FP32 fine-tune average derived from Qwen/Qwen3.8-27B.
+
+2. PaddleOCR PP-OCRv5 Mobile ONNX (Vision-path OCR)
+   Detection: https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx
+     Revision: e6f4fa85f00e168c862bc462aebca69eef9b3d3d
+   Recognition: https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec_onnx
+     Revision: 3fafbc3b5dcf93dd72add9f48368be8a3a2cd33b
+   License: Apache License 2.0
+   Unmodified official ONNX exports bundled under ocr_models_onnx/ for deterministic offline Vision inference.
+
+3. Training Data and Offline Oracle / Teacher Sources
+   - Zero Decision Index leaderboard competitor models were merged, ensembled, or used as teachers.
+   - Text training corpus (1,114,802 rows / 1,088,139 unique, 20,505 listwise rank groups, 8,000 calib):
+     * Soft-label distillation targets (173,844 rows) generated offline from MiMo-V2.6-Pro-RL (open-weights general CoT teacher, MIT) and Qwen/Qwen3.8-27B self-generation (Apache-2.0).
+     * Exact symbolic & programmatic oracles: Loom-verified symbolic reasoning tasks (BBH/CLadder/CRUXEval/MuSR/etc.), Stockfish-16 exact chess evaluations, programmatic phishing/security and home-appliance simulators.
+     * Permissive public training splits: Amazon ESCI (Apache-2.0, train split), BANKING77 (CC BY 4.0), CLINC150+OOS (CC BY 3.0; train and validation splits only, zero test/oos_test), ContractNLI (CC BY 4.0), HoVer (CC BY-SA 4.0), iSarcasmEval (MIT, train split), New Yorker Caption Contest (CC BY 4.0, split-0 train), GSM8K (MIT, train), WinoGrande XL (Apache-2.0, train), WANLI (CC BY 4.0), MNLI/SNLI, GoEmotions (Apache-2.0), CaseHOLD (Apache-2.0), MedQA-USMLE (MIT), OASST2 (Apache-2.0), Toucan/BFCL tool traces, and synthetic multi-question / preference / retrieval suites.
+     * Excluded from text training: HellaSwag, cfcolor, ACOS train, VAST train, RAGTruth train, ANLI train, NLI4CT train, SATA-MultiRC, and 6,904 exact/13-gram overlapping rows removed against the Decision Index 0.3 public suites.
+   - Vision training corpus (~396k rows, gold labels only, zero Winoground):
+     * Built from our prior vision training manifest (ug1c_nc) plus open multi-image, synthetic contrastive meme, chart/infographic, DocLayNet, and WebSight additions, filtered against Vision 0.3 SHA-256 / pHash exclusions and zero Winoground images.
+     * Transparency note: the ug1c_nc vision subset includes upstream datasets with non-commercial or research-only terms (including Hateful Memes train, MemeLens/MAMI/HarMeme, PrideMM, MultiOFF, and research-licensed visual QA/counting splits) alongside permissive sources (CORD, FUNSD, InfoVQA train, Multimodal-Mind2Web train, DocLayNet, WebSight, open synthetic memes/charts). Training data is not redistributed in this repository; users deploying weights commercially should review upstream dataset terms.
