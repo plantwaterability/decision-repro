@@ -18,7 +18,7 @@ Fixes EVERY SINGLE root cause proven by V5 Seed 1 confusion-matrix forensics:
    dropping mismatched WANDS `LOOMD-esci_v7`!
 5. FIXED `40 iSarcasmEval`: full CLEAN MIT official train split (`iabufarha/iSarcasmEval`
    `train.En.csv` + `train.Ar.csv`) covering Tasks A-En, A-Ar, B-En (all 6 subtypes at TRUE rare
-   base rates!), C-En, and C-Ar  -  replacing unbalanced 2.5x-oversampled Task-A-only `train_isarcasm_v8`!
+   base rates!), C-En, and C-Ar — replacing unbalanced 2.5x-oversampled Task-A-only `train_isarcasm_v8`!
 6. FIXED `12 ANLI` & `41 VAST`: strictly 33.3/33.3/33.3 balanced WANLI + MNLI + SNLI, DROPPED
    2-way `hf_scitail_nli` (which poisoned contradiction -> neutral!), and strictly 3-way balanced
    `hf_open_stance`!
@@ -107,7 +107,7 @@ def build_tools_v3_v6_balanced(work: Path, rng: random.Random, flat_cap: int = 1
 
 def build_hf_esci_train_natural_v6(rng: random.Random, cap: int = 50_000) -> list[dict]:
     """Load Apache-2.0 Amazon ESCI official TRAIN split (`tasksource/esci`, split='train' ONLY)
-    at NATURAL ESCI class priors (~58% E / 26% S / 5.5% C / 10.5% I)  -  fixes V5's 6x C distortion!"""
+    at NATURAL ESCI class priors (~58% E / 26% S / 5.5% C / 10.5% I) — fixes V5's 6x C distortion!"""
     from datasets import load_dataset
 
     out = []
@@ -427,11 +427,11 @@ def build_hf_winogrande_xl_v6(rng: random.Random, cap: int = 14_000) -> list[dic
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--work", default="/mnt/local_storage/q38/data_build_v6")
-    ap.add_argument("--exact-dir", default="/mnt/local_storage/q38/gen_exact_v6")
-    ap.add_argument("--synth-dir", default="/mnt/local_storage/q38/gen_synth_v6")
+    ap.add_argument("--work", default="./work/data_build_v6")
+    ap.add_argument("--exact-dir", default="./work/gen_exact_v6")
+    ap.add_argument("--synth-dir", default="./work/gen_synth_v6")
     ap.add_argument("--s3-out", default=f"{S3_BASE}/engineering/qwen38_sota/data_v6")
-    ap.add_argument("--reuse-vision-dir", default="/mnt/local_storage/q38/data_v5")
+    ap.add_argument("--reuse-vision-dir", default="./work/data_v5")
     ap.add_argument("--seed", type=int, default=20261209)
     ap.add_argument("--skip-upload", action="store_true")
     args = ap.parse_args()

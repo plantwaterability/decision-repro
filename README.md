@@ -15,7 +15,7 @@ End-to-end training, data-building, head-fitting, distillation, weight-averaging
 | `07_vision_dormice_to_peshigigunu/` | `dormice`, `glires`, `peshgi`, `peshashaga`, `peshigigunu` | `trainers/` (`qv_train.py`, `qv_train_vl.py`, `qv_ocr.py`, `qv_layout.py`, `vl_gen_code.py`), `data_builders/` (Rounds A-G builders `vb_*.py`, `vg_*.py`, `vg_gqa.py`), `ocr_prep/`, `soups_and_merges/` (`build_f5.py`, `peshashaga_blend.env`, `m2_build.py`, `wx_engine.py`, `peshigigunu_merge.env`), `manifests/manifest_sources.json` |
 | `08_peshtur/` | `peshtur` | `trainer/` (`vx_train_vl.py`, `v4b_chain.sh`, `wx_engine.py`), `export/` (`peshtur_export.py`, `peshtur_check_merge.py`), `serving/` (`peshtur.py`, `install.sh`, `pyproject.toml`) |
 | `09_duilesc/` | `duilesc` | Unified Text + Vision recipe on `thinkingmachines/Inkling-2-Mini`: `training/` (`save_bf16_base.py`, `inkling2_fast.py`, `phase2_unified_model.py`, `phase2_train_fsdp2.py`, `phase3_average_and_calibrate.py`, `phase4_export_and_audit.py`), `data/` (V1-V3 + 14-language open builders & base-model self-distillation), `serving/` (`braid_inkling_engine.py`, `pyproject.toml`, `uv.lock`), `eval/` |
-| `10_sleabhac/` | `sleabhac` | Unified Text + Vision recipe on `Qwen/Qwen3.8-27B`: `training/` (`q38_train.py`, `q38_fsdp2.py`, `q38_losses.py`, `q38_merge_and_calib.py`), `data/` (`q38_build_data_v6.py`, `q38_gen_exact_v6.py`, `q38_gen_synth_q38_v6.py`, `q38_build_rank_groups.py`, `q38_run_ocr_cache.py`), `serving/` (`sleabhac_engine.py`, `q38_engine.py`, `q38_layout.py`, `q38_loop.py`, `q38_ocr.py`, `install.sh`, `pyproject.toml`, `uv.lock`, `selfcheck.py`), `eval/` |
+| `10_sleabhac/` | `sleabhac` | Unified Text + Vision recipe on `Qwen/Qwen3.8-27B`: `training/` (`q38_train.py`, `q38_fsdp2.py`, `q38_losses.py`, `q38_merge_and_calib.py`), `data/` (complete V3-V6 builder chain `q38_build_data_v{3..6}.py`, `q38_gen_exact_v{4..6}.py`, `q38_gen_synth_q38_v{5..6}.py`, `q38_build_rank_groups.py`, `q38_run_ocr_cache.py`, hardened decontamination builder `q38_build_data_v8.py`), `serving/` (`sleabhac_engine.py`, `q38_engine.py`, `q38_layout.py`, `q38_loop.py`, `q38_ocr.py`, `install.sh`, `pyproject.toml`, `uv.lock`, `selfcheck.py`), `eval/` (incl. `scrub_and_audit_di_v2.py`) |
 | `synthetic_generators/` | All text models | All 80 `synth_workflows/` schemas, all 18 `pools_generators/` modules, Bayesian/numeric/procedural generators (`build_bayes_*.py`, `build_numeric_*.py`, `build_pcd*.py`, `build_prior_cond.py`, `build_procedural_harvest_v1.py`) |
 
 ## Pinned External Dependencies and Base Models
@@ -46,7 +46,8 @@ End-to-end training, data-building, head-fitting, distillation, weight-averaging
 - Open/public-record real-data corpus (`rd3`, 828,967 units): `plantwaterer/decision-realdata-rd3`
 - Multi-source text manifests, licence tables, and non-redistributed source builders: `plantwaterer/decision-text-recipes`
 - Vision manifests, deduplication/OCR specs, and non-redistributed source builders: `plantwaterer/decision-vision-recipes`
-- Open `duilesc` training corpus and diagnostic proxy suites: `plantwaterer/duilesc-data`
+- Open `duilesc` training corpus and diagnostic proxy suites (clean scrubbed rev `1bfc6f65`, matching `09_duilesc/data/v3_assemble_mix.py` @ `29e615e`): `plantwaterer/duilesc-data`
+- Open scrubbed `sleabhac` text corpus, newly generated synthetic/exact pools, vision recipe manifests, and Dec 14 decontamination audit: `plantwaterer/sleabhac-data`
 
 ## Model-by-Model Reproduction Summary
 

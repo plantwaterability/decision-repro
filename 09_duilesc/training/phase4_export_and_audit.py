@@ -29,10 +29,6 @@ FORBIDDEN_PATTERNS = [
     (r"gh[pous]_[A-Za-z0-9]{20,}", "GitHub token"),
     (r"AKIA[0-9A-Z]{16}", "AWS access key"),
     (r"sk-[A-Za-z0-9]{20,}", "API secret key"),
-]{20,}", "Hugging Face token"),
-    (r"gh[pous]_[A-Za-z0-9]{20,}", "GitHub token"),
-    (r"AKIA[0-9A-Z]{16}", "AWS access key"),
-    (r"sk-[A-Za-z0-9]{20,}", "API secret key"),
 ]
 
 
